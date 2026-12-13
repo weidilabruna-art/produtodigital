@@ -453,6 +453,21 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   });
+  document.querySelectorAll('button, a').forEach(function (el) {
+    if (el.textContent && el.textContent.toUpperCase().indexOf('QUERO O MEU ACESSO') !== -1) {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function (e) {
+        var targets = document.querySelectorAll('h1, h2, h3, p, div');
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].textContent && targets[i].textContent.indexOf('O QUE VAIS RECEBER:') !== -1 && targets[i].children.length === 0) {
+            e.preventDefault();
+            targets[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      });
+    }
+  });
 });
 </script>
 </body></html>
