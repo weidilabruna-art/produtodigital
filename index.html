@@ -437,9 +437,20 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!parent) return;
       var panel = parent.querySelector('.hl-faq-child-panel');
       if (!panel) return;
-      var isOpen = panel.style.display === 'block' || (!panel.style.display && getComputedStyle(panel).display !== 'none');
-      panel.style.display = isOpen ? 'none' : 'block';
-      heading.classList.toggle('active', !isOpen);
+      var style = getComputedStyle(panel);
+      var isClosed = style.display === 'none' || style.height === '0px' || panel.style.height === '0px';
+      if (isClosed) {
+        panel.style.display = 'block';
+        panel.style.height = 'auto';
+        panel.style.overflow = 'visible';
+        panel.style.opacity = '1';
+        heading.classList.add('active');
+      } else {
+        panel.style.display = 'none';
+        panel.style.height = '0px';
+        panel.style.overflow = 'hidden';
+        heading.classList.remove('active');
+      }
     });
   });
 });
