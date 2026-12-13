@@ -454,7 +454,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
   document.querySelectorAll('button, a').forEach(function (el) {
-    if (el.textContent && el.textContent.toUpperCase().indexOf('QUERO O MEU ACESSO') !== -1) {
+    if (el.textContent && (el.textContent.toUpperCase().indexOf('QUERO O MEU ACESSO') !== -1 || el.textContent.toUpperCase().indexOf('GARANTIR ACESSO AGORA') !== -1)) {
       el.style.cursor = 'pointer';
       el.addEventListener('click', function (e) {
         var targets = document.querySelectorAll('h1, h2, h3, p, div');
