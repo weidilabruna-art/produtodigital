@@ -454,7 +454,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
   document.querySelectorAll('button, a').forEach(function (el) {
-    if (el.textContent && (el.textContent.toUpperCase().indexOf('QUERO O MEU ACESSO') !== -1 || el.textContent.toUpperCase().indexOf('GARANTIR ACESSO AGORA') !== -1)) {
+    if (el.textContent && el.textContent.toUpperCase().indexOf('QUERO O MEU ACESSO') !== -1) {
+      el.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>';
+      el.style.cssText = 'width:54px!important;height:54px!important;min-width:54px!important;padding:0!important;border-radius:50%!important;background:#172638!important;border:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;margin:0 auto!important;';
+    }
+    if (el.textContent && (el.innerHTML.indexOf('polyline points="19 12 12 19 5 12"') !== -1 || el.textContent.toUpperCase().indexOf('GARANTIR ACESSO AGORA') !== -1)) {
       el.style.cursor = 'pointer';
       el.addEventListener('click', function (e) {
         var targets = document.querySelectorAll('h1, h2, h3, p, div');
